@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Test_Net_Lievee.Models.BuildingHoliday>
+
+@{
+    ViewBag.Title = "Holidays";
+}
+
+<h2>HOLIDAYS DASHBOARD</h2>
+
+<p>
+    @Html.ActionLink("Insert New Data ", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.HolidayDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HolidayName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HolidayType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsOperational)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedAt)
+        </th>
+        <th>Action</th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.HolidayDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.HolidayName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Description)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.HolidayType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsOperational)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedBy)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreatedAt)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.HolidayID }) |
+            @Html.ActionLink("Details", "Details", new { id=item.HolidayID }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.HolidayID })
+        </td>
+    </tr>
+}
+
+</table>

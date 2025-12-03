@@ -1,0 +1,71 @@
+﻿@model Test_Net_Lievee.Models.FilterData
+@{
+    ViewBag.Title = "Visitor";
+}
+<h2>DashBoard Visitor</h2>
+
+<p>
+    @Html.ActionLink("Input Data Visitor", "Create")
+</p>
+
+@using (Html.BeginForm("Index", "LoadData", FormMethod.Get))
+{
+    <div class="form-group">
+        <label>From</label>
+        @Html.TextBoxFor(m => m.DateFrom, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>To</label>
+        @Html.TextBoxFor(m => m.DateTo, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+}
+
+<hr />
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>FullName</th>
+        <th>ID Number</th>
+        <th>Phone Number</th>
+        <th>Company</th>
+        <th>Approval Status</th>
+        <th>CreateBy</th>
+        <th>CreatedAt</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model.ResultList)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IDNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Company)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApprovalStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateBy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.VisitorID }) |
+                @Html.ActionLink("Details", "Details", new { id = item.VisitorID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.VisitorID })
+            </td>
+        </tr>
+    }
+</table>
